@@ -86,7 +86,7 @@ curl -s -H "Authorization: Bearer $TOKEN" -H 'Accept: application/json' \
 ```bash
 php artisan test
 ```
-30 tes mencakup autentikasi, semua aturan jadwal (termasuk batas bentrok tepat di tepi jam), kedaluwarsa dan pembatalan, pembatasan akses antar pengguna, hak admin, dan laporan. Waktu dibekukan dengan `Carbon::setTestNow` agar hasilnya konsisten.
+32 tes mencakup autentikasi, semua aturan jadwal (termasuk batas bentrok tepat di tepi jam), kedaluwarsa dan pembatalan, pembatasan akses antar pengguna, hak admin, dan laporan. Waktu dibekukan dengan `Carbon::setTestNow` agar hasilnya konsisten.
 
 ## Batasan yang disengaja
 - **Pembayaran disimulasikan.** Endpoint `pay` langsung mengubah status. Untuk produksi, bagian ini dipicu webhook penyedia pembayaran (misalnya Midtrans) dengan verifikasi tanda tangan.

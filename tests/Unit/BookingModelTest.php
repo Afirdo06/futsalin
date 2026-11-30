@@ -5,9 +5,9 @@ namespace Tests\Unit;
 use App\Enums\BookingStatus;
 use App\Models\Booking;
 use Illuminate\Support\Carbon;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
-/** Tes murni (tanpa database) untuk logika kedaluwarsa pada model Booking. */
+/** Tes tanpa menyentuh database untuk logika kedaluwarsa pada model Booking. */
 class BookingModelTest extends TestCase
 {
     private function booking(BookingStatus $status, ?Carbon $expiresAt): Booking
