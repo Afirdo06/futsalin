@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3
+          coverage: none
+      - name: Pasang dependensi
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Siapkan .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+      - name: Cek gaya kode (Pint)
+        run: vendor/bin/pint --test
+      - name: Tes
+        run: vendor/bin/phpunit
