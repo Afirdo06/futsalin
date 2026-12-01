@@ -1,8 +1,15 @@
 # Futsalin
 
-REST API **pemesanan lapangan futsal** dibuat dengan Laravel 13 dan Sanctum. Fokusnya pada aturan bisnis yang biasanya salah di sistem booking: jadwal tidak boleh bentrok, pemesanan yang tidak dibayar harus melepas jadwal, dan pelanggan tidak boleh melihat atau mengubah data orang lain.
+Aplikasi **pemesanan lapangan futsal**: REST API dengan Laravel 13 dan Sanctum, plus antarmuka web dengan React dan TypeScript. Fokusnya pada aturan bisnis yang biasanya salah di sistem booking: jadwal tidak boleh bentrok, pemesanan yang tidak dibayar harus melepas jadwal, dan pelanggan tidak boleh melihat atau mengubah data orang lain.
 
 [![CI](https://github.com/Afirdo06/futsalin/actions/workflows/ci.yml/badge.svg)](https://github.com/Afirdo06/futsalin/actions/workflows/ci.yml)
+
+## Tampilan
+| Pilih lapangan dan jam | Booking saya | Laporan admin |
+|---|---|---|
+| ![Pilih jam](docs/screenshots/pilih-jam.jpg) | ![Booking saya](docs/screenshots/booking-saya.jpg) | ![Laporan admin](docs/screenshots/laporan-admin.jpg) |
+
+Antarmuka mengikuti tema terang atau gelap perangkat. Jam yang sudah lewat atau terpakai tercoret, dan jam yang dipilih harus berurutan sesuai durasi. Tangkapan layar diambil dari aplikasi yang berjalan lokal dengan data seeder.
 
 ## Fitur
 - Registrasi dan login dengan token (Laravel Sanctum). Peran: `customer` dan `admin`.
@@ -32,6 +39,7 @@ app/Http/Resources/               bentuk JSON
 app/Models, app/Enums             model, status, peran
 database/migrations, factories    skema dan pembuat data uji
 tests/Feature                     tes aliran lengkap (autentikasi, booking, admin)
+frontend/                         antarmuka React + TypeScript (Vite), tanpa pustaka tambahan selain React
 ```
 
 ## Menjalankan
@@ -49,6 +57,17 @@ php artisan serve
 Akun demo dari seeder (hanya untuk lokal): `admin@futsalin.test` dan `budi@futsalin.test`, kata sandi `password`. **Jangan jalankan seeder di server publik.**
 
 Agar pembatalan otomatis berjalan, jadwalkan `php artisan schedule:run` setiap menit (cron).
+
+### Antarmuka web
+Butuh Node.js 20+. Jalankan API di terminal pertama (`php artisan serve`, port 8000), lalu:
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173, permintaan /api diteruskan ke port 8000
+```
+
+Untuk build produksi: `npm run build` (hasilnya di `frontend/dist`, perlu diarahkan agar `/api` menuju server Laravel).
 
 ## Endpoint
 Semua kecuali `register` dan `login` butuh header `Authorization: Bearer <token>`.
@@ -90,7 +109,8 @@ php artisan test
 
 ## Batasan yang disengaja
 - **Pembayaran disimulasikan.** Endpoint `pay` langsung mengubah status. Untuk produksi, bagian ini dipicu webhook penyedia pembayaran (misalnya Midtrans) dengan verifikasi tanda tangan.
-- Belum ada antarmuka web; ini murni API.
+- Antarmuka belum punya tes otomatis; saat ini diuji lewat build bertipe (TypeScript) dan dijalankan manual.
+- Belum ada demo yang tayang di internet; semuanya berjalan lokal.
 - Zona waktu aplikasi `Asia/Jakarta`.
 
 ## Lisensi
