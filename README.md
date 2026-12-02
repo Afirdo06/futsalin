@@ -105,11 +105,16 @@ curl -s -H "Authorization: Bearer $TOKEN" -H 'Accept: application/json' \
 ```bash
 php artisan test
 ```
-32 tes mencakup autentikasi, semua aturan jadwal (termasuk batas bentrok tepat di tepi jam), kedaluwarsa dan pembatalan, pembatasan akses antar pengguna, hak admin, dan laporan. Waktu dibekukan dengan `Carbon::setTestNow` agar hasilnya konsisten.
+Backend: 32 tes mencakup autentikasi, semua aturan jadwal (termasuk batas bentrok tepat di tepi jam), kedaluwarsa dan pembatalan, pembatasan akses antar pengguna, hak admin, dan laporan. Waktu dibekukan dengan `Carbon::setTestNow` agar hasilnya konsisten.
+
+Frontend (Vitest, 12 tes: klien API, token, penanganan error, format rupiah dan tanggal):
+```bash
+cd frontend && npm test
+```
 
 ## Batasan yang disengaja
 - **Pembayaran disimulasikan.** Endpoint `pay` langsung mengubah status. Untuk produksi, bagian ini dipicu webhook penyedia pembayaran (misalnya Midtrans) dengan verifikasi tanda tangan.
-- Antarmuka belum punya tes otomatis; saat ini diuji lewat build bertipe (TypeScript) dan dijalankan manual.
+- Tes antarmuka baru mencakup klien API dan fungsi format (Vitest). Komponen React belum dites otomatis; diuji lewat build bertipe (TypeScript) dan dijalankan manual.
 - Belum ada demo yang tayang di internet; semuanya berjalan lokal.
 - Zona waktu aplikasi `Asia/Jakarta`.
 
